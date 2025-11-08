@@ -1,30 +1,28 @@
-<script setup>
-import HelloWorld from './components/HelloWorld.vue'
-</script>
-
 <template>
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="/vite.svg" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://vuejs.org/" target="_blank">
-      <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
-    </a>
+  <div class="flex min-h-screen bg-gray-100">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow-md">
+      <div class="p-4 font-bold text-xl">My Dashboard</div>
+      <nav class="mt-6">
+        <RouterLink to="/" class="block px-4 py-2 hover:bg-gray-200">🏠 Dashboard</RouterLink>
+        <RouterLink to="/reports" class="block px-4 py-2 hover:bg-gray-200">📊 Reports</RouterLink>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col">
+      <header class="bg-white shadow p-4 flex justify-between">
+        <h1 class="text-lg font-semibold">Dashboard</h1>
+        <div>User</div>
+      </header>
+
+      <main class="p-6">
+        <RouterView />
+      </main>
+    </div>
   </div>
-  <HelloWorld msg="Vite + Vue" />
 </template>
 
-<style scoped>
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #42b883aa);
-}
-</style>
+<script setup>
+import { RouterLink, RouterView } from 'vue-router'
+</script>
